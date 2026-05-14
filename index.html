@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cincy Fence Company — Built Honest. Built Straight.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg: #f3efe7;
+  --bg-2: #ebe5da;
+  --paper: #fbf8f1;
+  --ink: #16170f;
+  --ink-2: #2c2d24;
+  --muted: #6f6e63;
+  --line: #d8d2c4;
+  --accent: #1f3a2a;       /* deep forest */
+  --accent-ink: #f3efe7;
+  --warm: #8a4a1d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+body{overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* Grain overlay — fixed, pointer-none */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;mix-blend-mode:multiply;opacity:.32}
+.grain svg{width:100%;height:100%}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;transition:background .4s ease, backdrop-filter .4s ease, padding .4s ease}
+.nav.scrolled{background:rgba(243,239,231,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+.brand-mark{width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:13px;font-weight:600}
+.brand-name{font-size:15px;line-height:1}
+.brand-sub{font-size:11px;color:var(--muted);font-family:"Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.nav-links{display:flex;gap:6px;align-items:center;font-size:14px}
+.nav-links a{padding:8px 14px;border-radius:999px;color:var(--ink-2);transition:background .25s,color .25s}
+.nav-links a:hover{background:var(--bg-2);color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--bg)!important;padding:10px 18px!important;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:transform .2s, background .25s}
+.nav-cta:hover{background:var(--accent)!important}
+.nav-cta:active{transform:translateY(1px)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);font-family:inherit;font-size:13px}
+
+@media (max-width:860px){
+  .nav-links{display:none}
+  .nav-toggle{display:inline-flex;align-items:center;gap:8px}
+  .nav{padding:14px 18px}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100dvh;padding:140px 28px 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;max-width:1500px;margin:0 auto}
+.hero-eyebrow{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.hero-eyebrow::before{content:"";width:32px;height:1px;background:var(--ink)}
+.hero-h1{font-size:clamp(48px,8.5vw,148px);line-height:.92;letter-spacing:-.04em;font-weight:500;margin:0 0 28px}
+.hero-h1 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.hero-h1 .word{display:inline-block;overflow:hidden;padding-bottom:.05em}
+.hero-h1 .word > span{display:inline-block;transform:translateY(110%)}
+.hero-sub{max-width:46ch;font-size:17px;line-height:1.55;color:var(--ink-2);margin:0 0 36px}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .2s, background .25s, color .25s, border-color .25s;border:1px solid transparent}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--accent)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.btn .arrow{width:18px;height:18px;transition:transform .25s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+.hero-aside{display:flex;flex-direction:column;gap:24px;align-items:flex-end}
+.hero-image-wrap{position:relative;width:100%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--bg-2)}
+.hero-image-wrap img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.hero-image-tag{position:absolute;left:14px;bottom:14px;background:rgba(22,23,15,.75);backdrop-filter:blur(8px);color:var(--bg);font-family:"Geist Mono",monospace;font-size:11px;padding:8px 12px;border-radius:6px;letter-spacing:.04em}
+
+.hero-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right}
+.hero-rating{display:inline-flex;align-items:center;gap:10px;font-size:14px}
+.hero-rating .stars{color:var(--accent);font-size:16px;letter-spacing:1px}
+.hero-rating strong{font-weight:600}
+.hero-rating-sub{font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:120px 20px 40px;gap:36px}
+  .hero-aside{align-items:flex-start}
+  .hero-image-wrap{aspect-ratio:3/4;max-height:70vh}
+  .hero-meta{align-items:flex-start;text-align:left}
+}
+
+/* ============ MARQUEE / TRUST ============ */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;margin-top:40px}
+.trust-row{display:flex;align-items:center;gap:64px;padding:22px 0;white-space:nowrap;will-change:transform}
+.trust-item{display:inline-flex;align-items:center;gap:14px;font-size:18px;letter-spacing:-.01em;color:var(--ink-2)}
+.trust-item .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.trust-item .num{font-family:"Geist Mono",monospace;font-size:13px;color:var(--muted)}
+
+/* ============ SECTION ============ */
+.section{padding:140px 28px;max-width:1500px;margin:0 auto;position:relative}
+.section-head{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;margin-bottom:80px;align-items:end}
+.section-eyebrow{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.section-eyebrow .ix{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2)}
+.section-h2{font-size:clamp(36px,5.5vw,84px);line-height:.95;letter-spacing:-.03em;font-weight:500;margin:0}
+.section-h2 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+
+@media (max-width:860px){
+  .section{padding:90px 20px}
+  .section-head{grid-template-columns:1fr;margin-bottom:48px;gap:24px}
+}
+
+/* ============ SERVICES — sticky scroll stack ============ */
+.services{padding:140px 0 0}
+.services-inner{max-width:1500px;margin:0 auto;padding:0 28px}
+.services-stack{position:relative}
+.svc-card{position:sticky;top:80px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:56px;margin-bottom:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;min-height:480px;box-shadow:0 30px 60px -45px rgba(22,23,15,.35);transform-origin:50% 0%}
+.svc-card:nth-child(1){top:80px}
+.svc-card:nth-child(2){top:96px}
+.svc-card:nth-child(3){top:112px}
+.svc-card:nth-child(4){top:128px}
+.svc-card:nth-child(5){top:144px}
+
+.svc-num{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.svc-title{font-size:clamp(32px,3.4vw,52px);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0 0 20px}
+.svc-title .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.svc-desc{font-size:16px;line-height:1.55;color:var(--ink-2);max-width:46ch;margin:0 0 32px}
+.svc-features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.svc-feat{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2)}
+.svc-feat .check{width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;flex:none;font-size:10px}
+.svc-cta{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;transition:color .25s, border-color .25s}
+.svc-cta:hover{color:var(--accent);border-color:var(--accent)}
+
+.svc-visual{position:relative;height:100%;min-height:400px;border-radius:18px;overflow:hidden;background:var(--bg-2)}
+.svc-visual.is-illustrated{display:grid;place-items:center;background:linear-gradient(180deg,#e9e2d2,#dcd3bf)}
+.svc-visual img{width:100%;height:100%;object-fit:cover}
+.svc-visual svg{width:80%;height:80%}
+
+@media (max-width:980px){
+  .svc-card{grid-template-columns:1fr;padding:32px;min-height:0;border-radius:20px}
+  .svc-visual{min-height:280px;aspect-ratio:4/3}
+  .svc-card:nth-child(n){top:24px}
+}
+
+/* ============ GALLERY ============ */
+.gallery{padding:60px 0 140px}
+.gallery-inner{max-width:1500px;margin:0 auto;padding:0 28px}
+.gallery-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:start}
+.gal-tile{position:relative;border-radius:8px;overflow:hidden;background:var(--bg-2)}
+.gal-tile img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.gal-tile.a{aspect-ratio:4/3}
+.gal-tile.b{aspect-ratio:3/4;margin-top:80px}
+.gal-cap{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:rgba(22,23,15,.75);backdrop-filter:blur(8px);color:var(--bg);font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.04em;padding:8px 12px;border-radius:6px}
+.gal-cap .dot{width:5px;height:5px;border-radius:50%;background:#9bc4a5}
+
+@media (max-width:860px){
+  .gallery-grid{grid-template-columns:1fr;gap:16px}
+  .gal-tile.b{margin-top:0}
+}
+
+/* ============ PROCESS ============ */
+.process{background:var(--ink);color:var(--bg);padding:140px 28px;position:relative;overflow:hidden}
+.process-inner{max-width:1500px;margin:0 auto}
+.process .section-h2{color:var(--bg)}
+.process .section-eyebrow{color:#9b988c}
+.process .section-eyebrow .ix{border-color:rgba(255,255,255,.18);color:#d4d0c2}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:80px;position:relative}
+.process-step{position:relative;padding-top:32px;border-top:1px solid rgba(255,255,255,.16)}
+.process-step .step-num{font-family:"Geist Mono",monospace;font-size:12px;color:#9b988c;letter-spacing:.12em;margin-bottom:36px}
+.process-step h3{font-size:26px;line-height:1.05;letter-spacing:-.02em;font-weight:500;margin:0 0 14px}
+.process-step p{color:#bdbaae;font-size:14.5px;line-height:1.55;margin:0;max-width:30ch}
+
+.process-rule{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform-origin:left;transform:scaleX(0)}
+
+@media (max-width:980px){
+  .process{padding:90px 20px}
+  .process-steps{grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+}
+@media (max-width:560px){
+  .process-steps{grid-template-columns:1fr}
+}
+
+/* ============ REVIEWS ============ */
+.reviews{padding:140px 28px}
+.reviews-inner{max-width:1500px;margin:0 auto}
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:60px;flex-wrap:wrap}
+.reviews-head h2{font-size:clamp(36px,5.5vw,84px);line-height:.95;letter-spacing:-.03em;font-weight:500;margin:0;max-width:14ch}
+.reviews-head h2 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.reviews-meta{text-align:right;font-family:"Geist Mono",monospace;font-size:13px;color:var(--muted);line-height:1.6}
+.reviews-meta .big{font-family:"Geist",sans-serif;font-size:64px;line-height:1;color:var(--ink);font-weight:500;letter-spacing:-.03em;display:block;margin-bottom:6px}
+.reviews-meta .stars-row{color:var(--accent);font-size:18px;letter-spacing:2px;margin-bottom:10px}
+
+.reviews-track{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:18px;transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s}
+.review-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -25px rgba(22,23,15,.25)}
+.review-stars{color:var(--accent);font-size:15px;letter-spacing:2px}
+.review-body{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin:0;flex:1}
+.review-who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:13px;font-weight:500}
+.review-who-meta{display:flex;flex-direction:column;line-height:1.3}
+.review-name{font-size:14px;font-weight:500;color:var(--ink)}
+.review-where{font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+@media (max-width:980px){
+  .reviews-track{grid-template-columns:1fr 1fr}
+  .reviews{padding:90px 20px}
+}
+@media (max-width:640px){
+  .reviews-track{grid-template-columns:1fr}
+}
+
+/* ============ QUOTE / CTA ============ */
+.quote{padding:0 28px 140px}
+.quote-inner{max-width:1500px;margin:0 auto;background:var(--accent);color:var(--accent-ink);border-radius:32px;padding:80px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;position:relative;overflow:hidden}
+.quote-inner::before{content:"";position:absolute;inset:auto -120px -200px auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+.quote h2{font-size:clamp(40px,5.5vw,80px);line-height:.95;letter-spacing:-.03em;font-weight:500;margin:0 0 28px;max-width:14ch}
+.quote h2 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.quote p{font-size:17px;line-height:1.55;color:rgba(243,239,231,.85);margin:0 0 32px;max-width:42ch}
+.quote-list{font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:rgba(243,239,231,.7);display:flex;flex-direction:column;gap:8px}
+.quote-list li{display:flex;align-items:center;gap:10px;list-style:none}
+.quote-list li::before{content:"";width:18px;height:1px;background:rgba(243,239,231,.5)}
+.quote-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.q-field{display:flex;flex-direction:column;gap:8px}
+.q-field label{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,231,.7)}
+.q-field input,.q-field select,.q-field textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 16px;color:var(--accent-ink);font-family:inherit;font-size:15px;outline:none;transition:border-color .2s,background .2s}
+.q-field input::placeholder,.q-field textarea::placeholder{color:rgba(243,239,231,.4)}
+.q-field input:focus,.q-field select:focus,.q-field textarea:focus{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+.q-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q-submit{margin-top:6px;background:var(--bg);color:var(--ink);border:none;border-radius:999px;padding:16px 24px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,background .25s}
+.q-submit:hover{background:#fff}
+.q-submit:active{transform:translateY(1px)}
+
+@media (max-width:980px){
+  .quote-inner{grid-template-columns:1fr;padding:48px 28px;border-radius:20px}
+  .quote{padding:0 16px 90px}
+}
+
+/* ============ FOOTER ============ */
+.foot{padding:60px 28px 40px;border-top:1px solid var(--line)}
+.foot-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;align-items:start}
+.foot-brand p{color:var(--muted);font-size:14px;line-height:1.6;max-width:34ch;margin:14px 0 0}
+.foot h4{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:500}
+.foot ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot li{font-size:14px;color:var(--ink-2)}
+.foot a:hover{color:var(--accent)}
+.foot-bottom{max-width:1500px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  .foot-inner{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media (max-width:480px){
+  .foot-inner{grid-template-columns:1fr}
+}
+
+/* Massive footer mark */
+.mega{font-size:clamp(80px,22vw,340px);line-height:.85;font-weight:500;letter-spacing:-.04em;color:var(--ink);margin:80px 0 0;padding:0 28px;max-width:1500px;margin-left:auto;margin-right:auto;overflow:hidden;white-space:nowrap}
+.mega .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+@media (max-width:860px){.mega{margin-top:48px}}
+
+/* Reveal helpers */
+.r-up{opacity:0;transform:translateY(28px)}
+.r-fade{opacity:0}
+</style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 .35 0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="0.5"/></svg>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark">CF</span>
+    <span>
+      <span class="brand-name">Cincy Fence Company</span><br>
+      <span class="brand-sub">Est. Cincinnati, OH</span>
+    </span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#process">Process</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#quote" class="nav-cta">Free Quote
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">
+    Free Quote
+    <svg class="arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-eyebrow r-fade">Cincinnati's Fence Builders — Since 2011</div>
+    <h1 class="hero-h1">
+      <span class="word"><span>Built</span></span>
+      <span class="word"><span>honest.</span></span><br>
+      <span class="word"><span>Built</span></span>
+      <span class="word serif"><span>straight.</span></span>
+    </h1>
+    <p class="hero-sub r-up">Residential and commercial fencing, gates, and repairs across Greater Cincinnati. Aluminum, vinyl, wood, chain link &mdash; installed by a small crew that picks up the phone and shows up on time.</p>
+    <div class="hero-cta-row r-up">
+      <a class="btn btn-primary" href="#quote">Get a free estimate
+        <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="tel:+15135551928">(513) 555&middot;1928</a>
+    </div>
+  </div>
+
+  <aside class="hero-aside">
+    <div class="hero-image-wrap">
+      <img src="assets/fence-aluminum.jpg" alt="Black aluminum fence installed on a wooded slope in Cincinnati" id="heroImg" />
+      <div class="hero-image-tag">Anderson Twp. &mdash; aluminum, 4&prime;</div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-rating">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span><strong>4.9</strong> &middot; 91 Google reviews</span>
+      </div>
+      <span class="hero-rating-sub">Verified &mdash; Mar 2026</span>
+    </div>
+  </aside>
+</header>
+
+<!-- ============ TRUST MARQUEE ============ -->
+<section class="trust" aria-label="At a glance">
+  <div class="trust-row" id="trustRow">
+    <span class="trust-item"><span class="dot"></span> 91 Google reviews <span class="num">/01</span></span>
+    <span class="trust-item"><span class="dot"></span> 4.9 average rating <span class="num">/02</span></span>
+    <span class="trust-item"><span class="dot"></span> Licensed &amp; insured in Ohio &amp; Kentucky <span class="num">/03</span></span>
+    <span class="trust-item"><span class="dot"></span> 14 years building in Cincinnati <span class="num">/04</span></span>
+    <span class="trust-item"><span class="dot"></span> Aluminum &middot; Vinyl &middot; Wood &middot; Chain link <span class="num">/05</span></span>
+    <span class="trust-item"><span class="dot"></span> Free on-site estimates <span class="num">/06</span></span>
+    <!-- duplicates for seamless loop -->
+    <span class="trust-item"><span class="dot"></span> 91 Google reviews <span class="num">/01</span></span>
+    <span class="trust-item"><span class="dot"></span> 4.9 average rating <span class="num">/02</span></span>
+    <span class="trust-item"><span class="dot"></span> Licensed &amp; insured in Ohio &amp; Kentucky <span class="num">/03</span></span>
+    <span class="trust-item"><span class="dot"></span> 14 years building in Cincinnati <span class="num">/04</span></span>
+    <span class="trust-item"><span class="dot"></span> Aluminum &middot; Vinyl &middot; Wood &middot; Chain link <span class="num">/05</span></span>
+    <span class="trust-item"><span class="dot"></span> Free on-site estimates <span class="num">/06</span></span>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-head">
+      <div class="section-eyebrow"><span class="ix">02</span> What we build</div>
+      <h2 class="section-h2 r-up">Six services. One small crew. <span class="serif">No subcontractors.</span></h2>
+    </div>
+
+    <div class="services-stack">
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">01 / Installation</div>
+          <h3 class="svc-title">New fence <span class="serif">installation</span></h3>
+          <p class="svc-desc">Aluminum, vinyl, cedar, treated pine, or chain link &mdash; built plumb, post-set in concrete, and finished clean to the property line. We dig, we set, we straighten by eye.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> 3-bid lock pricing &mdash; no surprises</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Ohio &amp; Hamilton Co. permit handling</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Standard 5-year workmanship warranty</div>
+          </div>
+          <a class="svc-cta" href="#quote">Request a site visit &rarr;</a>
+        </div>
+        <div class="svc-visual">
+          <img src="assets/fence-aluminum.jpg" alt="Black aluminum fence on a sloped Cincinnati property" />
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">02 / Replacement</div>
+          <h3 class="svc-title">Fence <span class="serif">removal</span> &amp; replacement</h3>
+          <p class="svc-desc">Old fence falling over? We pull the line, haul the debris, regrade where the posts pulled out, and stand the new one in the same day for most residential runs under 180 feet.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> Full demo &amp; dump-run included</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Concrete footings broken out, not buried</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Same-line or new-line layouts</div>
+          </div>
+          <a class="svc-cta" href="#quote">Talk to a builder &rarr;</a>
+        </div>
+        <div class="svc-visual">
+          <img src="assets/fence-vinyl.jpg" alt="White vinyl picket fence on a Cincinnati family lawn" />
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">03 / Gates</div>
+          <h3 class="svc-title">Gate <span class="serif">replacement</span> &amp; hardware</h3>
+          <p class="svc-desc">A sagging gate is usually a $280 fix, not a $2,800 one. We rehang, re-square, swap hinges to bolt-through hardware, and add drop rods for double gates that actually stay shut in wind.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> Custom widths up to 14&prime;</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Self-closing options for pool code</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Pedestrian, double-drive, cantilever</div>
+          </div>
+          <a class="svc-cta" href="#quote">Get a quote &rarr;</a>
+        </div>
+        <div class="svc-visual is-illustrated">
+          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1f3a2a" stroke-width="2">
+            <rect x="40" y="60" width="320" height="220" rx="2" stroke-dasharray="0"/>
+            <line x1="40" y1="60" x2="40" y2="300"/>
+            <line x1="360" y1="60" x2="360" y2="300"/>
+            <line x1="200" y1="60" x2="200" y2="280"/>
+            <g stroke-width="1.4">
+              <line x1="60" y1="80" x2="60" y2="280"/><line x1="80" y1="80" x2="80" y2="280"/>
+              <line x1="100" y1="80" x2="100" y2="280"/><line x1="120" y1="80" x2="120" y2="280"/>
+              <line x1="140" y1="80" x2="140" y2="280"/><line x1="160" y1="80" x2="160" y2="280"/>
+              <line x1="180" y1="80" x2="180" y2="280"/>
+              <line x1="220" y1="80" x2="220" y2="280"/><line x1="240" y1="80" x2="240" y2="280"/>
+              <line x1="260" y1="80" x2="260" y2="280"/><line x1="280" y1="80" x2="280" y2="280"/>
+              <line x1="300" y1="80" x2="300" y2="280"/><line x1="320" y1="80" x2="320" y2="280"/>
+              <line x1="340" y1="80" x2="340" y2="280"/>
+            </g>
+            <line x1="40" y1="100" x2="360" y2="100"/>
+            <line x1="40" y1="260" x2="360" y2="260"/>
+            <!-- hinges -->
+            <circle cx="40" cy="140" r="6" fill="#1f3a2a"/>
+            <circle cx="40" cy="220" r="6" fill="#1f3a2a"/>
+            <!-- gate latch -->
+            <rect x="192" y="160" width="16" height="36" rx="2" fill="#1f3a2a"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">04 / Repair</div>
+          <h3 class="svc-title">Repair &amp; <span class="serif">restoration</span></h3>
+          <p class="svc-desc">Storm-snapped post, leaning section, rotted pickets, kicked-in slats. We carry replacement stock for the four most common Cincinnati-area fence styles, so most repairs are one trip.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> Post replacement without removing full panels</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Color-matched picket &amp; rail stock</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Insurance claim documentation</div>
+          </div>
+          <a class="svc-cta" href="#quote">Send us a photo &rarr;</a>
+        </div>
+        <div class="svc-visual is-illustrated">
+          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <g stroke="#1f3a2a" stroke-width="2">
+              <line x1="40" y1="80" x2="40" y2="260"/>
+              <line x1="100" y1="80" x2="100" y2="260"/>
+              <line x1="160" y1="80" x2="170" y2="260" stroke-dasharray="4 4"/>
+              <line x1="220" y1="80" x2="220" y2="260"/>
+              <line x1="280" y1="80" x2="280" y2="260"/>
+              <line x1="340" y1="80" x2="340" y2="260"/>
+              <line x1="20" y1="120" x2="360" y2="120"/>
+              <line x1="20" y1="220" x2="360" y2="220"/>
+              <line x1="20" y1="260" x2="360" y2="260"/>
+            </g>
+            <g fill="#8a4a1d">
+              <circle cx="165" cy="170" r="5"/>
+              <path d="M165 170 l30 -20 l-2 6 l8 0 l-12 14 l4 4 l-22 8 z"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">05 / Commercial</div>
+          <h3 class="svc-title">Commercial &amp; <span class="serif">industrial</span></h3>
+          <p class="svc-desc">Yards, lots, HOA perimeters, dog-park enclosures, pool surrounds. Galvanized and vinyl-coated chain link up to 12&prime;, plus ornamental aluminum with BOCA-compliant spec sheets.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> Bid docs &amp; AIA-format submittals</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Net-30 commercial terms</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Phased installs around your hours</div>
+          </div>
+          <a class="svc-cta" href="#quote">Start a bid &rarr;</a>
+        </div>
+        <div class="svc-visual is-illustrated">
+          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1f3a2a" stroke-width="1.6">
+            <g>
+              <!-- chain link diamond pattern -->
+              <pattern id="cl" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 12 L12 0 L24 12 L12 24 Z" stroke="#1f3a2a" stroke-width="1.2" fill="none"/>
+              </pattern>
+              <rect x="40" y="60" width="320" height="220" fill="url(#cl)"/>
+              <rect x="40" y="60" width="320" height="220" stroke="#1f3a2a" stroke-width="2" fill="none"/>
+              <line x1="40" y1="60" x2="40" y2="300" stroke-width="3"/>
+              <line x1="360" y1="60" x2="360" y2="300" stroke-width="3"/>
+              <line x1="200" y1="60" x2="200" y2="300" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div>
+          <div class="svc-num">06 / Consultation</div>
+          <h3 class="svc-title">On-site <span class="serif">consultation</span></h3>
+          <p class="svc-desc">Not sure what you need? We&rsquo;ll walk the line with you, take measurements, talk through material trade-offs, and email a real itemized estimate within 48 hours. No pressure.</p>
+          <div class="svc-features">
+            <div class="svc-feat"><span class="check">&#10003;</span> Free for properties in Hamilton, Clermont, Warren, Boone counties</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> Material samples on site</div>
+            <div class="svc-feat"><span class="check">&#10003;</span> HOA &amp; survey review</div>
+          </div>
+          <a class="svc-cta" href="#quote">Book a walk &rarr;</a>
+        </div>
+        <div class="svc-visual is-illustrated">
+          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1f3a2a" stroke-width="2">
+            <!-- property line sketch -->
+            <path d="M40 240 L120 200 L200 220 L280 180 L360 200" stroke-dasharray="6 6"/>
+            <g fill="#1f3a2a" stroke="none">
+              <circle cx="40" cy="240" r="4"/>
+              <circle cx="120" cy="200" r="4"/>
+              <circle cx="200" cy="220" r="4"/>
+              <circle cx="280" cy="180" r="4"/>
+              <circle cx="360" cy="200" r="4"/>
+            </g>
+            <g font-family="Geist Mono, monospace" font-size="11" fill="#1f3a2a" stroke="none">
+              <text x="50" y="232">A</text>
+              <text x="130" y="192">B</text>
+              <text x="210" y="212">C</text>
+              <text x="290" y="172">D</text>
+              <text x="370" y="192">E</text>
+            </g>
+            <!-- compass -->
+            <g transform="translate(330 80)">
+              <circle cx="0" cy="0" r="22" stroke-width="1.4"/>
+              <path d="M0 -18 L4 0 L0 18 L-4 0 Z" fill="#1f3a2a"/>
+              <text x="-3" y="-26" font-family="Geist Mono, monospace" font-size="10" fill="#1f3a2a" stroke="none">N</text>
+            </g>
+            <!-- measurement -->
+            <g font-family="Geist Mono, monospace" font-size="11" fill="#1f3a2a" stroke="none">
+              <text x="65" y="270">82&prime;</text>
+              <text x="150" y="250">76&prime;</text>
+              <text x="230" y="260">94&prime;</text>
+              <text x="310" y="230">68&prime;</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-head">
+      <div class="section-eyebrow"><span class="ix">03</span> Recent work</div>
+      <h2 class="section-h2 r-up">Two jobs from <span class="serif">last season.</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-tile a">
+        <img src="assets/fence-aluminum.jpg" alt="Black aluminum fence on a wooded slope" />
+        <div class="gal-cap"><span class="dot"></span> 01 &middot; Anderson Twp. &middot; Aluminum &middot; 142&prime;</div>
+      </div>
+      <div class="gal-tile b">
+        <img src="assets/fence-vinyl.jpg" alt="White vinyl picket fence around a Cincinnati yard" />
+        <div class="gal-cap"><span class="dot"></span> 02 &middot; West Chester &middot; Vinyl picket &middot; 96&prime;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-head">
+      <div class="section-eyebrow"><span class="ix">04</span> The process</div>
+      <h2 class="section-h2 r-up">Four visits, start <span class="serif">to finish.</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-rule"></div>
+      <div class="process-step">
+        <div class="step-num">STEP 01 &middot; DAY 0</div>
+        <h3>Walk the line</h3>
+        <p>We meet you at the property, measure the run, photograph slope and obstructions, and confirm property pins.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">STEP 02 &middot; DAY 2&ndash;3</div>
+        <h3>Itemized estimate</h3>
+        <p>You get a written, line-item quote &mdash; materials, labor, permit, dump fees &mdash; in your inbox. No verbal numbers.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">STEP 03 &middot; WEEK 2&ndash;4</div>
+        <h3>Build day</h3>
+        <p>Most residential runs install in 1&ndash;2 days. Our crew arrives at 7:30, breaks ground by 8, and cleans the site before leaving.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">STEP 04 &middot; DAY +7</div>
+        <h3>Walkthrough &amp; warranty</h3>
+        <p>We come back to torque hardware, level any settled posts, and hand off your 5-year workmanship card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-head">
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:24px"><span class="ix">05</span> Word of mouth</div>
+        <h2>What neighbors keep <span class="serif">telling neighbors.</span></h2>
+      </div>
+      <div class="reviews-meta">
+        <span class="big">4.9</span>
+        <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div>Based on 91 reviews</div>
+        <div>Google &middot; verified</div>
+      </div>
+    </div>
+
+    <div class="reviews-track">
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Marco walked the whole property line with me on a Saturday and had a written quote in my email by Monday morning. Crew was three guys who actually picked up after themselves. The fence is dead straight on a yard that isn&rsquo;t.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">DR</div>
+          <div class="review-who-meta">
+            <span class="review-name">Devon Rosengarten</span>
+            <span class="review-where">Hyde Park &middot; Aluminum &middot; 168&prime;</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Got three quotes for a vinyl replacement. Cincy was the middle one on price and the only one who showed up exactly when they said. Gate self-closes for the pool inspector. No drama.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">AH</div>
+          <div class="review-who-meta">
+            <span class="review-name">Annaliese Huff</span>
+            <span class="review-where">West Chester &middot; Vinyl &middot; 124&prime;</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Storm took out two posts and dragged a section into the neighbor&rsquo;s yard. They came out the same week, matched the old cedar, and even straightened a leaning panel that wasn&rsquo;t part of the bid. That&rsquo;s why I&rsquo;m writing this.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">KT</div>
+          <div class="review-who-meta">
+            <span class="review-name">Kenji Tomlinson</span>
+            <span class="review-where">Mt. Lookout &middot; Cedar repair</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Used them for the dog park at our HOA. 312 feet of black aluminum, two double gates, finished in four working days. The board liked it enough to hire them for the pool perimeter next spring.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">SP</div>
+          <div class="review-who-meta">
+            <span class="review-name">Samira Pelletier</span>
+            <span class="review-where">Mason &middot; HOA &middot; Aluminum</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Old fence was 22 years old and held up with prayer. They pulled all of it, hauled it away, and stood a new chain link line in one long day. Quoted $4,720, billed $4,720. I keep that in my notes app.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">BO</div>
+          <div class="review-who-meta">
+            <span class="review-name">Brendan O&rsquo;Hare</span>
+            <span class="review-where">Norwood &middot; Chain link &middot; 210&prime;</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">&ldquo;Honest people. Quoted me less than I expected because the existing posts were salvageable. Who tells you that? I&rsquo;ll use them every time and so should you.&rdquo;</p>
+        <div class="review-who">
+          <div class="review-avatar">YL</div>
+          <div class="review-who-meta">
+            <span class="review-name">Yvonne Larch&eacute;</span>
+            <span class="review-where">Madeira &middot; Gate &amp; repair</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote" id="quote">
+  <div class="quote-inner">
+    <div>
+      <div class="section-eyebrow" style="color:rgba(243,239,231,.6);margin-bottom:24px"><span class="ix" style="border-color:rgba(255,255,255,.2);color:rgba(243,239,231,.8)">06</span> Free estimate</div>
+      <h2>Tell us about <span class="serif">the property.</span></h2>
+      <p>We&rsquo;ll have a real human reply within one business day with next steps. If it&rsquo;s urgent &mdash; storm damage, dog escape risk &mdash; call the number on the truck and we&rsquo;ll get you on the board this week.</p>
+      <ul class="quote-list">
+        <li>Free on-site visit</li>
+        <li>Written itemized estimate</li>
+        <li>No call-center, no hard sell</li>
+        <li>513.555.1928 &middot; quote@cincyfence.co</li>
+      </ul>
+    </div>
+
+    <form class="quote-form" onsubmit="event.preventDefault();this.querySelector('.q-submit').innerText='Thanks &mdash; we&apos;ll be in touch.';">
+      <div class="q-row">
+        <div class="q-field">
+          <label for="qf-name">Your name</label>
+          <input id="qf-name" type="text" placeholder="First &amp; last" required />
+        </div>
+        <div class="q-field">
+          <label for="qf-zip">ZIP</label>
+          <input id="qf-zip" type="text" placeholder="45208" required />
+        </div>
+      </div>
+      <div class="q-field">
+        <label for="qf-email">Email</label>
+        <input id="qf-email" type="email" placeholder="you@domain.com" required />
+      </div>
+      <div class="q-field">
+        <label for="qf-type">What you need</label>
+        <select id="qf-type">
+          <option>New fence installation</option>
+          <option>Fence removal &amp; replacement</option>
+          <option>Gate replacement / hardware</option>
+          <option>Repair after storm damage</option>
+          <option>Commercial / HOA</option>
+          <option>Not sure yet &mdash; just exploring</option>
+        </select>
+      </div>
+      <div class="q-field">
+        <label for="qf-note">Anything we should know</label>
+        <textarea id="qf-note" rows="3" placeholder="Approx. linear feet, slope, pets, deadlines..."></textarea>
+      </div>
+      <button class="q-submit" type="submit">Request estimate
+        <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ MEGA WORD ============ -->
+<div class="mega" aria-hidden="true">Cincinnati's <span class="serif">fence builders.</span></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark">CF</span>
+        <span>
+          <span class="brand-name">Cincy Fence Company, LLC</span><br>
+          <span class="brand-sub">Cincinnati, OH &middot; Est. 2011</span>
+        </span>
+      </div>
+      <p>Family-owned residential and commercial fencing throughout Hamilton, Clermont, Warren, Butler &amp; Boone counties.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Installation</a></li>
+        <li><a href="#services">Removal &amp; replacement</a></li>
+        <li><a href="#services">Gate hardware</a></li>
+        <li><a href="#services">Repair</a></li>
+        <li><a href="#services">Commercial</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#quote">Free estimate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Reach us</h4>
+      <ul>
+        <li>(513) 555&middot;1928</li>
+        <li>quote@cincyfence.co</li>
+        <li>Mon&ndash;Fri &middot; 7a&ndash;6p</li>
+        <li>Sat &middot; by appointment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 Cincy Fence Company, LLC &middot; All rights reserved</span>
+    <span>Licensed OH &middot; KY &middot; Insured</span>
+  </div>
+</footer>
+
+<script>
+/* ============ GSAP SCROLL ANIMATIONS ============ */
+gsap.registerPlugin(ScrollTrigger);
+
+/* Nav scroll state */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start: 60, end: 99999,
+  onUpdate: self => nav.classList.toggle('scrolled', self.scroll() > 60),
+  toggleClass: { className: 'scrolled', targets: nav }
+});
+
+/* Hero h1 word reveal */
+window.addEventListener('load', () => {
+  gsap.to('.hero-h1 .word > span', {
+    y: '0%',
+    duration: 1.1,
+    stagger: 0.09,
+    ease: 'expo.out',
+    delay: 0.15
+  });
+  gsap.to('.hero-eyebrow.r-fade', { opacity: 1, duration: 0.8, delay: 0.2 });
+  gsap.to('.hero-sub.r-up', { opacity: 1, y: 0, duration: 0.9, delay: 0.55, ease: 'expo.out' });
+  gsap.to('.hero-cta-row.r-up', { opacity: 1, y: 0, duration: 0.9, delay: 0.7, ease: 'expo.out' });
+});
+
+/* Hero parallax */
+gsap.to('#heroImg', {
+  yPercent: -12,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '.hero',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.5
+  }
+});
+
+/* Trust marquee — infinite loop */
+const trustRow = document.getElementById('trustRow');
+const marqueeAnim = gsap.to(trustRow, {
+  xPercent: -50,
+  duration: 38,
+  ease: 'none',
+  repeat: -1
+});
+/* speed up on scroll */
+ScrollTrigger.create({
+  trigger: '.trust',
+  start: 'top bottom',
+  end: 'bottom top',
+  onUpdate: self => marqueeAnim.timeScale(1 + Math.abs(self.getVelocity()) * 0.0008)
+});
+
+/* Generic reveal-up on scroll */
+gsap.utils.toArray('.r-up').forEach(el => {
+  /* hero r-up items are handled on load */
+  if (el.closest('.hero')) return;
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+/* Service cards — scale-out as they get pinned */
+gsap.utils.toArray('.svc-card').forEach((card, i, arr) => {
+  if (i === arr.length - 1) return;
+  gsap.to(card, {
+    scale: 0.96,
+    opacity: 0.55,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: arr[i + 1],
+      start: 'top 80%',
+      end: 'top 20%',
+      scrub: true
+    }
+  });
+});
+
+/* Process steps reveal */
+gsap.from('.process-step', {
+  opacity: 0,
+  y: 36,
+  duration: 0.9,
+  stagger: 0.12,
+  ease: 'expo.out',
+  scrollTrigger: { trigger: '.process-steps', start: 'top 78%' }
+});
+gsap.to('.process-rule', {
+  scaleX: 1,
+  duration: 1.4,
+  ease: 'expo.out',
+  scrollTrigger: { trigger: '.process-steps', start: 'top 80%' }
+});
+
+/* Review cards stagger */
+gsap.from('.review-card', {
+  opacity: 0,
+  y: 30,
+  duration: 0.9,
+  stagger: 0.08,
+  ease: 'expo.out',
+  scrollTrigger: { trigger: '.reviews-track', start: 'top 82%' }
+});
+
+/* Mega word horizontal drift */
+gsap.to('.mega', {
+  xPercent: -8,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '.mega',
+    start: 'top bottom',
+    end: 'bottom top',
+    scrub: 0.6
+  }
+});
+
+/* Gallery tiles — slight parallax */
+gsap.utils.toArray('.gal-tile img').forEach(img => {
+  gsap.fromTo(img, { yPercent: -5 }, {
+    yPercent: 5,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: img.closest('.gal-tile'),
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 0.5
+    }
+  });
+});
+
+/* Gallery tiles reveal */
+gsap.from('.gal-tile', {
+  opacity: 0,
+  y: 40,
+  duration: 1,
+  stagger: 0.12,
+  ease: 'expo.out',
+  scrollTrigger: { trigger: '.gallery-grid', start: 'top 80%' }
+});
+
+</script>
+</body>
+</html>
